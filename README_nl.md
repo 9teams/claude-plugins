@@ -14,6 +14,10 @@ De plugin bevat geen scripts en geen geheimen. De regels dwingt de server van 9T
 dat Claude eerst leest, en hij aanvaardt een schrijfactie alleen met de bevestigingscode van het voorbeeld dat jij
 goedkeurde. Je ziet dus precies wat er geschreven wordt voordat het gebeurt.
 
+De server staat op `https://mcp.9teams.com/mcp` (streamable HTTP). De plugin stuurt je sleutel bij elke aanroep mee
+in de kop `Authorization: Bearer <jouw sleutel>`; de server bewaart niets en geeft hem door aan 9TEAMS, dus je hebt
+precies de rechten van je sleutel.
+
 ## 1. Maak je API-sleutel in 9TEAMS
 
 1. Open 9TEAMS in je browser en ga naar je profiel, sectie **API keys**.
@@ -34,7 +38,8 @@ Je kunt een sleutel daar altijd intrekken, bijvoorbeeld als een laptop verloren 
    je beheerder om hem vooraf te registreren (deel 4).
 3. Kies `9teams`, installeer met scope **user** en plak je API-sleutel wanneer het venster erom vraagt. Laat het adres
    van de server zoals het is.
-4. Herstart de sessie. Vraag Claude een issue te openen dat je kent, met zijn code (bijvoorbeeld "Toon me I1234 uit 9TEAMS").
+4. Herstart de sessie. Typ `/mcp`: de server `plugin:9teams:9teams` moet als verbonden (connected) staan. Vraag
+   Claude dan "Welke 9TEAMS-projecten kan ik openen?": hij leest het playbook en somt ze op.
 
 ### Terminal (Claude Code CLI)
 
@@ -53,7 +58,7 @@ claude plugin install 9teams@9teams
 ```
 
 Plak daar je sleutel. Hij gaat naar de beveiligde opslag van je besturingssysteem (op macOS de sleutelhanger), nooit
-naar een instellingenbestand.
+naar een instellingenbestand. Herstart Claude Code en kijk met `/mcp` of `plugin:9teams:9teams` verbonden is.
 
 ## 3. Bijwerken
 

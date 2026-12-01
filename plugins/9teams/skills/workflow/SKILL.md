@@ -17,10 +17,11 @@ user's name in the history.
 
 Before anything else in a session, call the server's `playbook` tool for the project you are about to work in. It
 returns the general way of working, the rules of the account and the rules of the project, with a version number.
-Those rules come before this skill when they say something more specific. The server refuses writes until the
-playbook has been read.
+Those rules come before this skill when they say something more specific. Every write preview repeats the rules
+that apply to that object.
 
-If you do not know the project yet, ask the user which one.
+If you do not know the project yet, call `playbook` without a project: it lists the projects the user can open. Ask
+the user which one.
 
 ## 2. Find before you create
 
@@ -32,12 +33,13 @@ duplicate costs the team more than a second search costs you.
 
 Every write (create, update, comment, attach) happens in two steps, and the server enforces them:
 
-1. Call the tool as a preview. The server returns the exact text that would be written, the rules that apply to that
+1. Call the tool with `dry_run=true` (the default). The server returns the exact text that would be written, the rules that apply to that
    object, and a confirmation code.
 2. Show the preview to the user, as is. Wait for a clear approval of that exact text. "Looks fine, go" on the preview
    counts; silence, or approval of an earlier draft, does not.
-3. Only then call the tool again with the confirmation code. If the user changes anything, make a new preview: a code
-   is valid only for the content it was issued for.
+3. Only then call the tool again with the same arguments, `dry_run=false` and `confirm=<the code>`. Without that code
+   the server refuses the write. If the user changes anything, make a new preview: a code is valid only for the
+   content it was issued for.
 
 Read the object back afterwards and tell the user what was written, with the code and link.
 
