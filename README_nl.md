@@ -1,0 +1,117 @@
+# 9TEAMS-plugins voor Claude
+
+English version: [README.md](README.md)
+
+Deze repository is een marketplace voor Claude Code met één plugin, `9teams`. Die verbindt Claude met 9TEAMS, zodat
+je vanuit een gesprek issues, requests, memo's, scenario's, taken en lijsten kunt zoeken, lezen, aanmaken en
+bijwerken, met je eigen 9TEAMS-account.
+
+| Plugin | Wat ze toevoegt |
+|---|---|
+| `9teams` | De verbinding met de gehoste MCP-server van 9TEAMS, aangemeld met je eigen API-sleutel, en de skill `/9teams:workflow` met de werkwijze |
+
+De plugin bevat geen scripts en geen geheimen. De regels dwingt de server van 9TEAMS zelf af: hij geeft een playbook
+dat Claude eerst leest, en hij aanvaardt een schrijfactie alleen met de bevestigingscode van het voorbeeld dat jij
+goedkeurde. Je ziet dus precies wat er geschreven wordt voordat het gebeurt.
+
+## 1. Maak je API-sleutel in 9TEAMS
+
+1. Open 9TEAMS in je browser en ga naar je profiel, sectie **API keys**.
+2. Maak een sleutel. Geef hem een naam die je herkent (bijvoorbeeld de naam van je laptop) en alleen de rechten die
+   je nodig hebt. Eigenaars, beheerders en managers van een account kunnen sleutels maken.
+3. Kopieer de sleutel. 9TEAMS toont hem maar één keer. Behandel hem als een wachtwoord: niet in een chat, mail of
+   bestand plakken.
+
+Je kunt een sleutel daar altijd intrekken, bijvoorbeeld als een laptop verloren is.
+
+## 2. Installeren
+
+### Desktop-app (tab Code)
+
+1. Klik in een sessie in de tab Code op **+** naast het invoerveld en kies **Plugins** (of **Add plugins**), dan
+   **Browse plugins**.
+2. Staat de marketplace `9teams` er niet bij, voeg hem dan één keer toe vanuit een terminal (zie hieronder) of vraag
+   je beheerder om hem vooraf te registreren (deel 4).
+3. Kies `9teams`, installeer met scope **user** en plak je API-sleutel wanneer het venster erom vraagt. Laat het adres
+   van de server zoals het is.
+4. Herstart de sessie. Vraag Claude een issue te openen dat je kent, met zijn code (bijvoorbeeld "Toon me I1234 uit 9TEAMS").
+
+### Terminal (Claude Code CLI)
+
+```bash
+claude plugin marketplace add 9teams/claude-plugins
+```
+
+```bash
+claude plugin install 9teams@9teams
+```
+
+`claude plugin install` vraagt de sleutel niet. Start Claude Code en typ:
+
+```text
+/plugin configure 9teams@9teams
+```
+
+Plak daar je sleutel. Hij gaat naar de beveiligde opslag van je besturingssysteem (op macOS de sleutelhanger), nooit
+naar een instellingenbestand.
+
+## 3. Bijwerken
+
+Een nieuwe versie komt pas bij je na een update:
+
+```bash
+claude plugin marketplace update 9teams
+```
+
+```bash
+claude plugin update 9teams@9teams
+```
+
+Herstart daarna Claude Code. In de desktop-app kan het ook vanuit het paneel met plugins. Je sleutel en je
+instellingen blijven behouden.
+
+## Sleutel of adres van de server wijzigen
+
+- Nieuwe sleutel: `/plugin configure 9teams@9teams` en plak de nieuwe sleutel.
+- De plugin praat standaard met productie. Wil je een andere omgeving van 9TEAMS gebruiken, bijvoorbeeld staging, zet
+  dan de optie **9TEAMS MCP server address** in `/plugin configure 9teams@9teams` (of in `/config`) op het adres dat
+  9TEAMS je geeft (staging: `https://mcp.betateams.com/mcp`), en gebruik een sleutel die in die omgeving gemaakt is. Terug naar productie: vul het adres van
+  productie opnieuw in: `https://mcp.9teams.com/mcp`.
+
+## 4. Voor beheerders: vooraf registreren voor een team
+
+Zet dit in de beheerde instellingen (managed settings) van je organisatie, zodat elke gebruiker de marketplace ziet en
+de plugin ingeschakeld krijgt:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "9teams": {
+      "source": { "source": "github", "repo": "9teams/claude-plugins" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "9teams@9teams": true
+  }
+}
+```
+
+Elke gebruiker maakt en vult nog steeds zijn eigen API-sleutel in (deel 1 en 2): de sleutel bepaalt wat hij ziet en
+mag, en wordt nooit gedeeld. `autoUpdate` staat standaard uit voor marketplaces van derden; aanzetten houdt iedereen op
+de laatste versie. Beperkt je organisatie marketplaces met `strictKnownMarketplaces`, voeg dan
+`{ "source": "github", "repo": "9teams/claude-plugins" }` aan die lijst toe.
+
+## Namen van de tools
+
+Tools uit een plugin heten `mcp__plugin_9teams_9teams__<tool>`. Had je vroeger zelf een MCP-server voor 9TEAMS
+geregistreerd, dan heetten de tools `mcp__9teams__<tool>`: pas regels voor rechten of skills aan die ze bij naam
+noemen, en verwijder de oude server zodra je overgestapt bent.
+
+## Voor wie bijdraagt
+
+- Elke wijziging onder `plugins/9teams/` vraagt een hogere `version` in zowel `plugins/9teams/.claude-plugin/plugin.json`
+  als `.claude-plugin/marketplace.json`. Zonder verhoging houden gebruikers de oude bestanden. CI controleert dat.
+- CI draait ook `claude plugin validate` op Linux, macOS en Windows, en controleert dat niets privés (e-mailadressen,
+  lokale paden, tekenreeksen die op sleutels lijken, interne adressen) in deze openbare repository belandt.
+- Lokaal: `python3 tests/check_repo.py`, `python3 tests/check_public.py` en `claude plugin validate --strict .`.

@@ -1,0 +1,30 @@
+{
+  "name": "9teams",
+  "version": "0.1.0",
+  "description": "Connects Claude to 9TEAMS through the hosted 9TEAMS MCP server, signed in with your own 9TEAMS API key, and adds a skill with the way of working: read the playbook first, preview every write and confirm it only after your approval, never invent names, send mail only with explicit approval.",
+  "author": {
+    "name": "9TEAMS"
+  },
+  "homepage": "https://9teams.com",
+  "keywords": [
+    "9teams",
+    "project management",
+    "mcp"
+  ],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "9TEAMS API key",
+      "description": "Your personal API key. Create it in 9TEAMS under your profile, section API keys. It is stored in your operating system's secure credential store, never in a file.",
+      "sensitive": true,
+      "required": true
+    },
+    "server_url": {
+      "type": "string",
+      "title": "9TEAMS MCP server address",
+      "description": "Leave as is for production. Change it only when 9TEAMS asks you to use another environment, such as staging.",
+      "default": "https://mcp.9teams.com/mcp",
+      "required": true
+    }
+  }
+}

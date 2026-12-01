@@ -1,0 +1,17 @@
+{
+  "name": "9teams",
+  "owner": {
+    "name": "9TEAMS",
+    "url": "https://9teams.com"
+  },
+  "description": "Claude Code plugins for 9TEAMS.",
+  "plugins": [
+    {
+      "name": "9teams",
+      "source": "./plugins/9teams",
+      "description": "Work in 9TEAMS from Claude: search, read, create and update issues, requests, memos, scenarios, tasks and lists through the hosted 9TEAMS MCP server, with your own API key.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}
