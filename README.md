@@ -21,7 +21,8 @@ exactly the rights of your key.
 ## 1. Create your API key in 9TEAMS
 
 1. Open 9TEAMS in your browser and go to your profile, section **API keys**.
-2. Create a key. Give it a name you will recognise (for example the name of your laptop) and only the rights you need.
+2. Create a key. Give it a name you will recognise (for example the name of your laptop) and only the rights you need. Without **write**, Claude can read
+   and comment but every change (fields, new documents, list rows) is refused with a 403.
    Account owners, admins and managers can create keys.
 3. Copy the key. 9TEAMS shows it only once. Treat it like a password: do not paste it into a chat, an e-mail or a file.
 
@@ -58,6 +59,20 @@ claude plugin install 9teams@9teams
 
 Paste your key there. It goes to your operating system's secure credential store (on macOS the Keychain), never into
 a settings file. Restart Claude Code and check with `/mcp` that `plugin:9teams:9teams` is connected.
+
+### Windows
+
+- The desktop app brings its own `claude.exe` and does not put `claude` on your PATH. In PowerShell, call it by its
+  full path, under `%LOCALAPPDATA%\Claude-Data\...\claude-code\<version>\claude.exe`.
+- If `/plugin configure` is not usable in the desktop app, set the key from PowerShell instead. Paste this one line
+  into PowerShell (no `.ps1` file, so the execution policy does not get in the way). It asks for the key without
+  showing it and stores it the same way `/plugin configure` does:
+
+```powershell
+$k = Read-Host 'API key' -AsSecureString; $exe = (Get-ChildItem "$env:LOCALAPPDATA\Claude-Data" -Recurse -Filter claude.exe -ErrorAction SilentlyContinue | Where-Object FullName -like '*claude-code*' | Sort-Object LastWriteTime | Select-Object -Last 1).FullName; @{ api_key = [System.Net.NetworkCredential]::new('', $k).Password } | ConvertTo-Json -Compress | & $exe plugin configure 9teams@9teams --values-stdin
+```
+
+  Then restart the session and check with `/mcp` that `plugin:9teams:9teams` is connected.
 
 ## 3. Update
 

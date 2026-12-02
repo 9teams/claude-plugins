@@ -22,7 +22,8 @@ precies de rechten van je sleutel.
 
 1. Open 9TEAMS in je browser en ga naar je profiel, sectie **API keys**.
 2. Maak een sleutel. Geef hem een naam die je herkent (bijvoorbeeld de naam van je laptop) en alleen de rechten die
-   je nodig hebt. Eigenaars, beheerders en managers van een account kunnen sleutels maken.
+   je nodig hebt. Zonder **write** kan Claude lezen en commentaar geven, maar elke wijziging (velden, nieuwe
+   documenten, rijen in lijsten) wordt geweigerd met een 403. Eigenaars, beheerders en managers van een account kunnen sleutels maken.
 3. Kopieer de sleutel. 9TEAMS toont hem maar één keer. Behandel hem als een wachtwoord: niet in een chat, mail of
    bestand plakken.
 
@@ -59,6 +60,20 @@ claude plugin install 9teams@9teams
 
 Plak daar je sleutel. Hij gaat naar de beveiligde opslag van je besturingssysteem (op macOS de sleutelhanger), nooit
 naar een instellingenbestand. Herstart Claude Code en kijk met `/mcp` of `plugin:9teams:9teams` verbonden is.
+
+### Windows
+
+- De desktop-app brengt zijn eigen `claude.exe` mee en zet `claude` niet in je PATH. Roep hem in PowerShell aan met
+  het volledige pad, onder `%LOCALAPPDATA%\Claude-Data\...\claude-code\<versie>\claude.exe`.
+- Is `/plugin configure` in de desktop-app niet bruikbaar, zet de sleutel dan vanuit PowerShell. Plak deze ene regel
+  in PowerShell (geen `.ps1`-bestand, dus de execution policy staat niet in de weg). Hij vraagt de sleutel zonder hem
+  te tonen en bewaart hem zoals `/plugin configure` dat doet:
+
+```powershell
+$k = Read-Host 'API key' -AsSecureString; $exe = (Get-ChildItem "$env:LOCALAPPDATA\Claude-Data" -Recurse -Filter claude.exe -ErrorAction SilentlyContinue | Where-Object FullName -like '*claude-code*' | Sort-Object LastWriteTime | Select-Object -Last 1).FullName; @{ api_key = [System.Net.NetworkCredential]::new('', $k).Password } | ConvertTo-Json -Compress | & $exe plugin configure 9teams@9teams --values-stdin
+```
+
+  Herstart daarna de sessie en kijk met `/mcp` of `plugin:9teams:9teams` verbonden is.
 
 ## 3. Bijwerken
 
