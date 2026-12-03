@@ -31,7 +31,7 @@ duplicate costs the team more than a second search costs you.
 
 ## 3. Every write is a preview first
 
-Every write (create, update, comment, attach) happens in two steps, and the server enforces them:
+Every write (create, update, comment, attach, add a link) happens in two steps, and the server enforces them:
 
 1. Call the tool with `dry_run=true` (the default). The server returns the exact text that would be written, the rules that apply to that
    object, and a confirmation code.
@@ -63,6 +63,19 @@ it. A general "go ahead" for a batch of changes is not approval to send mail.
 The API key lives in the operating system's secure storage and travels in the connection header. Never ask the user
 to paste it in the chat, never print it, never write it to a file. If the server answers that the key is invalid or
 expired, tell the user to make a new one in 9TEAMS (profile, API keys) and to reconfigure the plugin.
+
+## 7. Links, not copies, and no browser
+
+Do not switch to a browser for links or attachments; the server can do it:
+
+- A clickable link in a topic text, a task description or a comment: write `[text](https://...)`. A bare https
+  address also becomes a link.
+- A file that lives on SharePoint (or another document store) goes next to the files of a task or topic with `add_link` (the app's
+  "Add link"), not as a copy with `attach_file`. On SharePoint, prefer the link by document id
+  (`.../_layouts/15/Doc.aspx?sourcedoc={GUID}`): it survives a move or rename. `attach_file` sends the file itself in
+  the call (base64), so keep it for small files that are not on SharePoint.
+- A template adds all its topics, also the ones you leave empty. For a document with only your own topics, call
+  `create_document` with `template="none"`; the preview lists the template topics that would stay empty.
 
 ## Answering
 

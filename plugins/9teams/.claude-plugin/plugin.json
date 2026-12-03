@@ -1,6 +1,6 @@
 {
   "name": "9teams",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Connects Claude to 9TEAMS through the hosted 9TEAMS MCP server, signed in with your own 9TEAMS API key, and adds a skill with the way of working: read the playbook first, preview every write and confirm it only after your approval, never invent names, send mail only with explicit approval.",
   "author": {
     "name": "9TEAMS"
