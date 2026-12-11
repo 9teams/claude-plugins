@@ -18,6 +18,28 @@ The server sits at `https://mcp.9teams.com/mcp` (streamable HTTP). The plugin se
 `Authorization: Bearer <your key>` on every call; the server keeps nothing and passes it on to 9TEAMS, so you have
 exactly the rights of your key.
 
+## What's new in 0.2.0
+
+Update the plugin (section 3) to get these, all through the same server and your own key:
+
+- **Lists and registers**: read lists, see a row with its comments and proposals, make a new list, and propose a
+  change that a person accepts or rejects in the app. Each project can have a decision register.
+- **Scenarios and recurring reviews**: update the steps of a scenario (status, outcome, owner, due date) and start
+  this month's run of a recurring review from last month's.
+- **Project start-up**: read the start-up list of a project, answer its points with sources, and link sources.
+- **Handoffs**: say "Do 9TEAMS assignment H-1042" and Claude picks up the assignment made in 9TEAMS, works through
+  it and reports back.
+- **Meetings**: plan the next meeting, keep attendance, read and update the meeting deck.
+- **Presentations**: create, propose changes to, share and publish a presentation.
+- **Status reports**: create, read, compare and send status reports.
+- **Reports and workspaces**: run reports from the catalog and build a workspace from them.
+- **Project playbook and onboarding**: propose changes to a project's playbook, and preview what a new member or
+  a departure involves.
+- **Files and mail**: list a project's files, search and read mail you have linked to 9TEAMS.
+- **Search and comments**: search one project or all of them, add followers, edit your own comments.
+- **Better answers**: every 9TEAMS object in an answer is a link, Claude asks before it builds something larger, and a
+  Viewer (Meelezer) is never proposed as an owner.
+
 ## 1. Create your API key in 9TEAMS
 
 1. Open 9TEAMS in your browser and go to your profile, section **API keys**.

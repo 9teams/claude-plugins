@@ -18,6 +18,29 @@ De server staat op `https://mcp.9teams.com/mcp` (streamable HTTP). De plugin stu
 in de kop `Authorization: Bearer <jouw sleutel>`; de server bewaart niets en geeft hem door aan 9TEAMS, dus je hebt
 precies de rechten van je sleutel.
 
+## Nieuw in 0.2.0
+
+Werk de plugin bij (punt 3) om dit te krijgen, allemaal via dezelfde server en je eigen sleutel:
+
+- **Lijsten en registers**: lijsten lezen, een rij met zijn commentaar en voorstellen bekijken, een nieuwe lijst maken
+  en een wijziging voorstellen die iemand in de app aanvaardt of weigert. Elk project kan een beslissingsregister
+  hebben.
+- **Scenario's en terugkerende controles**: de stappen van een scenario bijwerken (status, uitkomst, eigenaar,
+  einddatum) en de run van deze maand van een terugkerende controle starten vanuit die van vorige maand.
+- **Projectopstart**: de opstartlijst van een project lezen, de punten beantwoorden met bronnen en bronnen koppelen.
+- **Opdrachten**: zeg "Doe 9TEAMS-opdracht H-1042" en Claude pakt de opdracht op die in 9TEAMS gemaakt werd, werkt ze
+  af en meldt terug.
+- **Vergaderingen**: de volgende vergadering plannen, aanwezigheid bijhouden, het vergaderdeck lezen en bijwerken.
+- **Presentaties**: een presentatie maken, wijzigingen voorstellen, delen en publiceren.
+- **Statusrapporten**: statusrapporten maken, lezen, vergelijken en versturen.
+- **Rapporten en werkruimtes**: rapporten uit de catalogus uitvoeren en er een werkruimte mee bouwen.
+- **Projectplaybook en onboarding**: wijzigingen aan het playbook van een project voorstellen en bekijken wat een
+  nieuw lid of een vertrek inhoudt.
+- **Bestanden en mail**: de bestanden van een project tonen, mail zoeken en lezen die je aan 9TEAMS koppelde.
+- **Zoeken en commentaar**: in één project of in alle zoeken, volgers toevoegen, je eigen commentaar bewerken.
+- **Betere antwoorden**: elk 9TEAMS-object in een antwoord is een link, Claude vraagt eerst door voor hij iets
+  groters bouwt, en een Meelezer wordt nooit als eigenaar voorgesteld.
+
 ## 1. Maak je API-sleutel in 9TEAMS
 
 1. Open 9TEAMS in je browser en ga naar je profiel, sectie **API keys**.
