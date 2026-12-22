@@ -18,7 +18,7 @@ De server staat op `https://mcp.9teams.com/mcp` (streamable HTTP). De plugin stu
 in de kop `Authorization: Bearer <jouw sleutel>`; de server bewaart niets en geeft hem door aan 9TEAMS, dus je hebt
 precies de rechten van je sleutel.
 
-## Laat je eigen agent My work opvolgen (0.3.0)
+## Laat je eigen agent Mijn werk opvolgen (0.3.0)
 
 `/9teams:my-work-loop` doet één ronde: hij leest wat op jou wacht en wat in je projecten veranderde, doet zelf alleen
 wat je in 9TEAMS toeliet (standaard niets), stelt de rest voor of vraagt het, en geeft je hoogstens vijf beslissingen.
@@ -31,7 +31,7 @@ Op een schema (standaard elke 2 uur op werkdagen van 08:00 tot 18:00):
   `0 8-18/2 * * 1-5`. Ze draait zolang de app open is en de computer wakker.
 - Terminal: `/loop 2h /9teams:my-work-loop`, zolang die sessie open is.
 
-In 9TEAMS toont de pagina **Met mijn eigen agent** (vanuit My work of je gebruikersinstellingen) de stappen en de
+In 9TEAMS toont de pagina **Met mijn eigen agent** (vanuit Mijn werk of je gebruikersinstellingen) de stappen en de
 laatste rondes.
 
 ## Nieuw in 0.2.0
