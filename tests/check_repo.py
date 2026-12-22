@@ -21,7 +21,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED = {"plugins/9teams/skills/my-work-loop/SKILL.md": "0a4eb5a0c7696331"}
+SHARED = {"plugins/9teams/skills/my-work-loop/SKILL.md": "e596b2e8296ceb25"}
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 
 
