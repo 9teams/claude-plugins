@@ -1,7 +1,7 @@
 {
   "name": "9teams",
   "version": "0.3.0",
-  "description": "Connects Claude to 9TEAMS through the hosted 9TEAMS MCP server, signed in with your own 9TEAMS API key, and adds a skill with the way of working: call the playbook first, preview every write and confirm it only after your approval, never invent people, send mail only with explicit approval.",
+  "description": "Connects Claude to 9TEAMS through the hosted 9TEAMS MCP server, signed in with your own 9TEAMS API key, and adds a skill with the way of working: call the briefing first, preview every write and confirm it only after your approval, never invent people, send mail only with explicit approval.",
   "author": {
     "name": "9TEAMS"
   },
