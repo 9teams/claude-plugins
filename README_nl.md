@@ -18,7 +18,7 @@ De server staat op `https://mcp.9teams.com/mcp` (streamable HTTP). De plugin stu
 in de kop `Authorization: Bearer <jouw sleutel>`; de server bewaart niets en geeft hem door aan 9TEAMS, dus je hebt
 precies de rechten van je sleutel.
 
-## Laat je eigen agent Mijn werk opvolgen (0.3.0)
+## Laat je eigen agent Mijn werk opvolgen (0.3.1)
 
 `/9teams:my-work-loop` doet één ronde: hij leest wat op jou wacht en wat in je projecten veranderde, doet zelf alleen
 wat je in 9TEAMS toeliet (standaard niets), stelt de rest voor of vraagt het, en geeft je hoogstens vijf beslissingen.

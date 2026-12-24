@@ -18,7 +18,7 @@ The server sits at `https://mcp.9teams.com/mcp` (streamable HTTP). The plugin se
 `Authorization: Bearer <your key>` on every call; the server keeps nothing and passes it on to 9TEAMS, so you have
 exactly the rights of your key.
 
-## Let your own agent follow up My work (0.3.0)
+## Let your own agent follow up My work (0.3.1)
 
 `/9teams:my-work-loop` runs one round: it reads what waits for you and what changed in your projects, does by itself
 only what you allowed in 9TEAMS (nothing by default), proposes or asks the rest, and gives you at most five decisions
