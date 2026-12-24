@@ -18,6 +18,22 @@ De server staat op `https://mcp.9teams.com/mcp` (streamable HTTP). De plugin stu
 in de kop `Authorization: Bearer <jouw sleutel>`; de server bewaart niets en geeft hem door aan 9TEAMS, dus je hebt
 precies de rechten van je sleutel.
 
+## Laat je eigen agent Mijn werk opvolgen (0.3.1)
+
+`/9teams:my-work-loop` doet één ronde: hij leest wat op jou wacht en wat in je projecten veranderde, doet zelf alleen
+wat je in 9TEAMS toeliet (standaard niets), stelt de rest voor of vraagt het, en geeft je hoogstens vijf beslissingen.
+Hij stuurt nooit mail, deelt niet, wijzigt geen toegang en verwijdert niets. Beperk hem tot enkele projecten met
+`/9teams:my-work-loop projects=12,15`.
+
+Op een schema (standaard elke 2 uur op werkdagen van 08:00 tot 18:00):
+
+- Desktop-app: maak een geplande taak met de opdracht `/9teams:my-work-loop` en het aangepaste schema
+  `0 8-18/2 * * 1-5`. Ze draait zolang de app open is en de computer wakker.
+- Terminal: `/loop 2h /9teams:my-work-loop`, zolang die sessie open is.
+
+In 9TEAMS toont de pagina **Met mijn eigen agent** (vanuit Mijn werk of je gebruikersinstellingen) de stappen en de
+laatste rondes.
+
 ## Nieuw in 0.2.0
 
 Werk de plugin bij (punt 3) om dit te krijgen, allemaal via dezelfde server en je eigen sleutel:

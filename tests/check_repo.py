@@ -8,8 +8,12 @@
    The base is $BASE_SHA when set (CI sets it to the commit before the push, or to the target branch of a pull
    request), otherwise HEAD~1. The check is skipped when that base is not available (first commit, shallow clone).
 
+3. The skill my-work-loop is the same text the 9TEAMS MCP server serves (tool loop_guide). Its hash is pinned
+   here and in the server's tests: change the text in both places together.
+
 Exit 0 when everything passes, 1 otherwise.
 """
+import hashlib
 import json
 import os
 import re
@@ -17,6 +21,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHARED = {"plugins/9teams/skills/my-work-loop/SKILL.md": "e596b2e8296ceb25"}
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 
 
@@ -65,6 +70,13 @@ def main():
             problems.append(f"{name}: marketplace.json says {entry.get('version')}, plugin.json says {version}")
         folders[folder] = version
     print("plugins: " + ", ".join(f"{f} {v}" for f, v in folders.items()))
+
+    for rel, pinned in SHARED.items():
+        with open(os.path.join(ROOT, rel), "rb") as fh:
+            found = hashlib.sha256(fh.read().replace(b"\r\n", b"\n")).hexdigest()[:16]
+        if found != pinned:
+            problems.append(f"{rel}: hash {found}, pinned {pinned}: copy the text to the MCP server's guide too and "
+                            "set the same hash here and in its tests")
 
     base = os.environ.get("BASE_SHA", "").strip()
     if not base or set(base) == {"0"}:

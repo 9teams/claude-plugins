@@ -8,7 +8,7 @@ your own 9TEAMS account.
 
 | Plugin | What it adds |
 |---|---|
-| `9teams` | The connection to the hosted 9TEAMS MCP server, signed in with your own API key, and the skill `/9teams:workflow` with the way of working |
+| `9teams` | The connection to the hosted 9TEAMS MCP server, signed in with your own API key, the skill `/9teams:workflow` with the way of working and the skill `/9teams:my-work-loop` that follows up your My work |
 
 The plugin holds no scripts and no secrets. All rules are enforced by the 9TEAMS server itself: it serves a playbook
 that Claude reads first, and it accepts a write only with the confirmation code of the preview you approved. You see
@@ -17,6 +17,22 @@ exactly what will be written before it is written.
 The server sits at `https://mcp.9teams.com/mcp` (streamable HTTP). The plugin sends your key in the header
 `Authorization: Bearer <your key>` on every call; the server keeps nothing and passes it on to 9TEAMS, so you have
 exactly the rights of your key.
+
+## Let your own agent follow up My work (0.3.1)
+
+`/9teams:my-work-loop` runs one round: it reads what waits for you and what changed in your projects, does by itself
+only what you allowed in 9TEAMS (nothing by default), proposes or asks the rest, and gives you at most five decisions
+to take. It never sends mail, shares, changes access or deletes. Limit it to some projects with
+`/9teams:my-work-loop projects=12,15`.
+
+To run it on a schedule (every 2 hours on weekdays from 08:00 to 18:00 is the default):
+
+- Desktop app: create a scheduled task with the instruction `/9teams:my-work-loop` and the custom schedule
+  `0 8-18/2 * * 1-5`. It runs while the app is open and the computer is awake.
+- Terminal: `/loop 2h /9teams:my-work-loop`, while that session is open.
+
+In 9TEAMS the page **Run with my own agent** (from My work or your user settings) shows the steps and the last
+rounds.
 
 ## What's new in 0.2.0
 
